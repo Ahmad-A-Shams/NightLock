@@ -44,6 +44,7 @@ jobs:
           target_commitish: main
           make_latest: true
           overwrite_files: true
+          files: app/build/outputs/apk/debug/app-debug.apk
           fail_on_unmatched_files: true
           body: |
             NightLock 1.1.0
