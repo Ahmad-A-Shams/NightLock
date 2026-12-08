@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">NightLock</string>
+    <string name="admin_description">Allows NightLock to lock the screen when your sleep timer finishes.</string>
+</resources>
