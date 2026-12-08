@@ -2,6 +2,5 @@
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorAccent">#7C6EE6</item>
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
     </style>
 </resources>
