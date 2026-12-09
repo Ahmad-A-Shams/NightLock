@@ -32,27 +32,25 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NightLock-v1.1.0-debug-apk
+          name: NightLock-v1.1.1-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - name: Publish latest GitHub release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: NightLock v1.1.0
+          tag_name: v1.1.1
+          name: NightLock v1.1.1
           target_commitish: main
           make_latest: true
           overwrite_files: true
           files: app/build/outputs/apk/debug/app-debug.apk
           fail_on_unmatched_files: true
           body: |
-            NightLock 1.1.0
+            NightLock 1.1.1
 
-            - Custom moon-and-lock launcher icon
-            - System-following light and dark themes
-            - Live countdown notification
-            - Full-screen 10-second warning with Add time and Lock now actions
-            - Custom extensions from 1 to 720 minutes
+            - Fixes the final 10-second warning by posting it as a separate high-priority notification
+            - Uses a dedicated warning notification channel
+            - Preserves the live countdown, custom extension, and immediate lock actions
 
             Install the APK below. Activate NightLock's Device Administrator permission before starting a timer.
