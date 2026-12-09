@@ -13,7 +13,7 @@ public class TimerService extends Service {
     private static final String WARNING_CHANNEL="nightlock_warning_v4";
     private static final int NOTIFICATION_ID=41;
     private static final int WARNING_NOTIFICATION_ID=42;
-    private static final long WARNING_MS=10_000L;
+    private static final long WARNING_MS=30_000L;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private long deadline, warningDeadline;
     private boolean warning;
@@ -97,7 +97,7 @@ public class TimerService extends Service {
         NotificationChannel timer=new NotificationChannel(TIMER_CHANNEL,"Sleep timer",NotificationManager.IMPORTANCE_LOW);
         timer.setDescription("Live sleep timer countdown");timer.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);nm.createNotificationChannel(timer);
         NotificationChannel warn=new NotificationChannel(WARNING_CHANNEL,"Screen-lock warning",NotificationManager.IMPORTANCE_HIGH);
-        warn.setDescription("Important 10-second warning before NightLock locks the screen");
+        warn.setDescription("Important 30-second warning before NightLock locks the screen");
         warn.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);warn.enableVibration(true);nm.createNotificationChannel(warn);
     }
     @Override public void onDestroy(){if(ticker!=null)handler.removeCallbacks(ticker);super.onDestroy();}
