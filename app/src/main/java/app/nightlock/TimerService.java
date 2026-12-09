@@ -10,7 +10,7 @@ public class TimerService extends Service {
     public static final String ACTION_START="nightlock.START", ACTION_EXTEND="nightlock.EXTEND", ACTION_LOCK_NOW="nightlock.LOCK_NOW";
     public static final String EXTRA_MINUTES="minutes", EXTRA_WARNING_DEADLINE="warning_deadline";
     private static final String TIMER_CHANNEL="nightlock_timer_v2";
-    private static final String WARNING_CHANNEL="nightlock_warning_v3";
+    private static final String WARNING_CHANNEL="nightlock_warning_v4";
     private static final int NOTIFICATION_ID=41;
     private static final int WARNING_NOTIFICATION_ID=42;
     private static final long WARNING_MS=10_000L;
@@ -29,8 +29,10 @@ public class TimerService extends Service {
             deadline=now+mins*60_000L; warning=false; warningDeadline=0; saveState();
         }else restoreState();
         if(deadline<=0){stopSelf();return START_NOT_STICKY;}
-        if(warning)startForeground(WARNING_NOTIFICATION_ID,buildWarningNotification());
-        else startForeground(NOTIFICATION_ID,buildTimerNotification());
+        // Keep the service's low-priority foreground notification separate from the
+        // high-priority warning. Posting the warning with notify() lets Android show
+        // its heads-up UI and action buttons instead of treating it as an FGS update.
+        startForeground(NOTIFICATION_ID,buildTimerNotification());
         scheduleTick(); return START_STICKY;
     }
     private void scheduleTick(){
@@ -42,11 +44,8 @@ public class TimerService extends Service {
                 updateNotification(buildWarningNotification(),WARNING_NOTIFICATION_ID);
             }else if(deadline<=0||now>=deadline){
                 warning=true;warningDeadline=now+WARNING_MS;saveState();
-                // Post the warning as a NEW foreground notification. Updating the timer's
-                // existing notification does not reliably trigger Android's full-screen intent.
-                startForeground(WARNING_NOTIFICATION_ID,buildWarningNotification());
                 NotificationManager nm=getSystemService(NotificationManager.class);
-                if(nm!=null)nm.cancel(NOTIFICATION_ID);
+                if(nm!=null)nm.notify(WARNING_NOTIFICATION_ID,buildWarningNotification());
             }else updateNotification(buildTimerNotification(),NOTIFICATION_ID);
             handler.postDelayed(this,1000);
         }};
