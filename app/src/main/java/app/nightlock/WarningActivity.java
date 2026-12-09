@@ -18,7 +18,7 @@ public class WarningActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         if(android.os.Build.VERSION.SDK_INT>=27){setShowWhenLocked(true);setTurnScreenOn(true);}
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON|WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED|WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON|WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
-        warningDeadline=getIntent().getLongExtra(TimerService.EXTRA_WARNING_DEADLINE,System.currentTimeMillis()+10_000L);
+        warningDeadline=getIntent().getLongExtra(TimerService.EXTRA_WARNING_DEADLINE,System.currentTimeMillis()+30_000L);
         buildUi();startCountdown();
     }
     private void buildUi(){
