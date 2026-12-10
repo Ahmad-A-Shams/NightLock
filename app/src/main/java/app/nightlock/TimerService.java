@@ -1,7 +1,6 @@
 package app.nightlock;
 
 import android.app.*;
-import android.app.admin.DevicePolicyManager;
 import android.content.*;
 import android.os.*;
 import androidx.core.app.NotificationCompat;
@@ -29,9 +28,6 @@ public class TimerService extends Service {
             deadline=now+mins*60_000L; warning=false; warningDeadline=0; saveState();
         }else restoreState();
         if(deadline<=0){stopSelf();return START_NOT_STICKY;}
-        // Keep the service's low-priority foreground notification separate from the
-        // high-priority warning. Posting the warning with notify() lets Android show
-        // its heads-up UI and action buttons instead of treating it as an FGS update.
         startForeground(NOTIFICATION_ID,buildTimerNotification());
         scheduleTick(); return START_STICKY;
     }
@@ -81,9 +77,7 @@ public class TimerService extends Service {
     private void updateNotification(Notification n,int id){NotificationManager nm=getSystemService(NotificationManager.class);if(nm!=null)nm.notify(id,n);}
     private void lockDevice(){
         handler.removeCallbacksAndMessages(null);
-        DevicePolicyManager dpm=(DevicePolicyManager)getSystemService(DEVICE_POLICY_SERVICE);
-        ComponentName admin=new ComponentName(this,NightLockAdminReceiver.class);
-        if(dpm!=null&&dpm.isAdminActive(admin))dpm.lockNow();
+        ScreenLockAccessibilityService.lockScreen();
         getSharedPreferences("timer",MODE_PRIVATE).edit().clear().apply();
         NotificationManager nm=getSystemService(NotificationManager.class);
         if(nm!=null){nm.cancel(NOTIFICATION_ID);nm.cancel(WARNING_NOTIFICATION_ID);}
