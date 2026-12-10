@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">NightLock</string>
     <string name="admin_description">Allows NightLock to lock the screen when your sleep timer finishes.</string>
+    <string name="accessibility_service_description">Allows NightLock to use Android's built-in screen-lock action when your sleep timer finishes. It does not read or collect screen content.</string>
 </resources>
